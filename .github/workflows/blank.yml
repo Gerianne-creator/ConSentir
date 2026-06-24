@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ConSentir | Bienestar Emocional</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Nunito',sans-serif;
+    color:#444;
+    overflow-x:hidden;
+    background:
+    radial-gradient(circle at 10% 15%, #FFE4EF 0%, transparent 35%),
+    radial-gradient(circle at 90% 20%, #E7FFFC 0%, transparent 35%),
+    radial-gradient(circle at 70% 80%, #F3ECFF 0%, transparent 30%),
+    radial-gradient(circle at 20% 85%, #FFF1E8 0%, transparent 30%),
+    #fffdfc;
+}
+
+/* FIGURAS GEOMÉTRICAS */
+
+.figura{
+    position:fixed;
+    pointer-events:none;
+    opacity:.08;
+    z-index:-1;
+    animation:flotar 18s ease-in-out infinite;
+}
+
+.circulo{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    background:#FF5CA7;
+}
+
+.cuadrado{
+    width:120px;
+    height:120px;
+    border-radius:28px;
+    background:#1FC7C1;
+    transform:rotate(25deg);
+}
+
+.triangulo{
+    width:0;
+    height:0;
+    border-left:70px solid transparent;
+    border-right:70px solid transparent;
+    border-bottom:120px solid #B88CFF;
+}
+
+.hexagono{
+    width:130px;
+    height:75px;
+    background:#FFD7B0;
+    position:relative;
+    border-radius:20px;
+}
+
+.hexagono:before{
+    content:"";
+    position:absolute;
+    top:-37px;
+    left:0;
+    border-left:65px solid transparent;
+    border-right:65px solid transparent;
+    border-bottom:37px solid #FFD7B0;
+}
+
+.hexagono:after{
+    content:"";
+    position:absolute;
+    bottom:-37px;
+    left:0;
+    border-left:65px solid transparent;
+    border-right:65px solid transparent;
+    border-top:37px solid #FFD7B0;
+}
+
+.f1{
+    top:12%;
+    left:4%;
+}
+
+.f2{
+    top:28%;
+    right:6%;
+    animation-duration:22s;
+}
+
+.f3{
+    bottom:16%;
+    left:8%;
+    animation-duration:20s;
+}
+
+.f4{
+    bottom:8%;
+    right:12%;
+    animation-duration:24s;
+}
+
+@keyframes flotar{
+
+    0%{
+        transform:
+        translateY(0px)
+        rotate(0deg);
+    }
+
+    50%{
+        transform:
+        translateY(-30px)
+        rotate(8deg);
+    }
+
+    100%{
+        transform:
+        translateY(0px)
+        rotate(0deg);
+    }
+}
+
+/* NAVBAR */
+
+header{
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(15px);
+    box-shadow:0 5px 25px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav{
+    width:90%;
+    margin:auto;
+    padding:20px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo h1{
+    font-family:'Poppins',sans-serif;
+    font-size:42px;
+    font-weight:700;
+    background:
+    linear-gradient(
+        90deg,
+        #FF5CA7,
+        #FF9F43,
+        #5F1FB8
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#444;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#FF5CA7;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 10%;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.eslogan{
+    font-family:'Poppins',sans-serif;
+    font-size:38px;
+    font-weight:600;
+    font-style:italic;
+    text-align:center;
+    line-height:1.5;
+    color:#5F1FB8;
+    letter-spacing:.5px;
+    max-width:750px;
+    margin:0 auto 30px;
+}
+
+.hero p{
+    font-size:21px;
+    line-height:40px;
+    color:#555;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:45px;
+    padding:18px 45px;
+    border-radius:50px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+
+    background:
+    linear-gradient(
+        90deg,
+        #1FC7C1,
+        #FF5CA7
+    );
+
+    box-shadow:
+    0 12px 30px rgba(0,0,0,.12);
+
+    transition:.35s;
+}
+
+.btn:hover{
+    transform:
+    translateY(-5px)
+    scale(1.03);
+}
+
+/* SECCIONES */
+
+section{
+    padding:100px 10%;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.titulo h2{
+    font-family:'Poppins';
+    font-size:48px;
+    color:#5F1FB8;
+    margin-bottom:20px;
+}
+
+.titulo p{
+    max-width:900px;
+    margin:auto;
+    font-size:20px;
+    line-height:35px;
+}
+
+/* TARJETAS */
+
+.grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:
+    linear-gradient(
+        180deg,
+        #ffffff,
+        #fffdfd
+    );
+
+    padding:40px;
+    border-radius:32px;
+
+    box-shadow:
+    0 12px 35px rgba(95,31,184,.08);
+
+    text-align:center;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 20px 45px rgba(95,31,184,.12);
+}
+
+.icono{
+    font-size:50px;
+    margin-bottom:25px;
+}
+
+.card h3{
+    font-family:'Poppins';
+    color:#1FC7C1;
+    margin-bottom:15px;
+}
+
+/* MISIÓN Y VISIÓN */
+
+.misionvision{
+    background:
+    linear-gradient(
+        135deg,
+        #FFF9F6,
+        #F9FFFE
+    );
+
+    border-radius:45px;
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.06);
+}
+
+.cajas{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+    gap:40px;
+}
+
+.caja{
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.06);
+}
+
+.caja h3{
+    font-family:'Poppins';
+    color:#FF5CA7;
+    margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#4D248C;
+    color:white;
+    text-align:center;
+    padding:70px;
+}
+
+footer h2{
+    font-family:'Poppins';
+    margin-bottom:20px;
+}
+
+/* SENTIBOT */
+
+.chat-btn{
+    position:fixed;
+    right:30px;
+    bottom:30px;
+
+    width:72px;
+    height:72px;
+
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+
+    background:
+    linear-gradient(
+        135deg,
+        #1FC7C1,
+        #FF5CA7
+    );
+
+    color:white;
+    font-size:30px;
+
+    box-shadow:
+    0 12px 35px rgba(0,0,0,.18);
+
+    transition:.3s;
+}
+
+.chat-btn:hover{
+    transform:
+    scale(1.1)
+    translateY(-3px);
+}
+
+.chat{
+    position:fixed;
+    right:30px;
+    bottom:120px;
+
+    width:340px;
+    background:white;
+    border-radius:28px;
+    padding:25px;
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.15);
+
+    display:none;
+}
+
+.chat h3{
+    font-family:'Poppins';
+    color:#5F1FB8;
+}
+
+.chat p{
+    margin:10px 0 20px;
+}
+
+.chat input{
+    width:100%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:15px;
+    font-size:15px;
+}
+
+.respuesta{
+    margin-top:20px;
+    color:#555;
+}
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .eslogan{
+        font-size:28px;
+        line-height:1.6;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="figura circulo f1"></div>
+<div class="figura cuadrado f2"></div>
+<div class="figura triangulo f3"></div>
+<div class="figura hexagono f4"></div>
+
+<header>
+
+<nav>
+
+<div class="logo">
+<h1>ConSentir</h1>
+</div>
+
+<ul>
+<li><a href="#nosotros">Nosotros</a></li>
+<li><a href="#caja">Caja Emocional</a></li>
+<li><a href="#funciona">¿Cómo funciona?</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h2 class="eslogan">
+Cuidamos tus emociones,<br>
+transformamos tu bienestar
+</h2>
+
+<p>
+Una experiencia mensual diseñada para ayudarte a reducir el estrés,
+fortalecer tu salud emocional y reconectar contigo mismo mediante
+herramientas de autocuidado y acompañamiento integral.
+</p>
+
+<a class="btn">
+Suscribirme Ahora
+</a>
+
+</div>
+
+</section>
+
+<section id="nosotros">
+
+<div class="titulo">
+
+<h2>🌸 ¿Quiénes Somos?</h2>
+
+<p>
+ConSentir nace como respuesta a la creciente necesidad de cuidar la salud
+emocional de estudiantes, trabajadores y personas que buscan reducir el
+estrés y mejorar su calidad de vida.
+</p>
+
+</div>
+
+</section>
+
+<section id="caja">
+
+<div class="titulo">
+<h2>🎁 ¿Qué Incluye la Caja Emocional?</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icono">🍓🥜</div>
+<h3>Snacks Saludables</h3>
+<p>Opciones nutritivas que aportan energía y bienestar.</p>
+</div>
+
+<div class="card">
+<div class="icono">🕯️🌿</div>
+<h3>Aromaterapia</h3>
+<p>Velas y aceites esenciales para armonizar tus emociones.</p>
+</div>
+
+<div class="card">
+<div class="icono">💜✨</div>
+<h3>Frases Motivacionales</h3>
+<p>Mensajes positivos para inspirarte cada día.</p>
+</div>
+
+<div class="card">
+<div class="icono">📔🌸</div>
+<h3>Agenda Emocional</h3>
+<p>Registra emociones, metas y gratitud.</p>
+</div>
+
+<div class="card">
+<div class="icono">🧘‍♀️☁️</div>
+<h3>Actividades de Relajación</h3>
+<p>Ejercicios prácticos de respiración y mindfulness.</p>
+</div>
+
+<div class="card">
+<div class="icono">💻🌱</div>
+<h3>Talleres Virtuales</h3>
+<p>Manejo emocional, autoestima y crecimiento personal.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="funciona">
+
+<div class="titulo">
+<h2>💜 ¿Cómo Funciona?</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>1. Suscríbete</h3>
+<p>Elige tu plan mensual.</p>
+</div>
+
+<div class="card">
+<h3>2. Perfil Emocional</h3>
+<p>Cuéntanos cómo te sientes.</p>
+</div>
+
+<div class="card">
+<h3>3. Personalizamos</h3>
+<p>Diseñamos la caja según tus necesidades.</p>
+</div>
+
+<div class="card">
+<h3>4. Recíbela en Casa</h3>
+<p>Disfruta tu experiencia ConSentir.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="misionvision">
+
+<div class="titulo">
+<h2>🌿 Misión y Visión</h2>
+</div>
+
+<div class="cajas">
+
+<div class="caja">
+<h3>Misión</h3>
+<p>
+Brindar herramientas y experiencias que promuevan el bienestar emocional
+mediante productos innovadores y acompañamiento integral.
+</p>
+</div>
+
+<div class="caja">
+<h3>Visión</h3>
+<p>
+Ser la empresa líder en bienestar emocional en Colombia para el año 2030,
+impactando positivamente la vida de miles de personas.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer id="contacto">
+
+<h2>ConSentir</h2>
+
+<p>
+Cuidamos tus emociones, transformamos tu bienestar.
+</p>
+
+<br>
+
+<p>
+📍 Bogotá, Colombia<br>
+📱 Instagram | Facebook | TikTok | WhatsApp Business
+</p>
+
+</footer>
+
+<div class="chat" id="chat">
+
+<h3>💜 SentiBot</h3>
+
+<p>
+Tu acompañante de bienestar emocional.
+</p>
+
+<input
+id="mensaje"
+placeholder="¿En qué podemos ayudarte?"
+onkeyup="responder()">
+
+<div class="respuesta" id="respuesta">
+Escribe tu pregunta...
+</div>
+
+</div>
+
+<button class="chat-btn" onclick="abrirChat()">
+💬
+</button>
+
+<script>
+
+function abrirChat(){
+    let chat = document.getElementById("chat");
+
+    chat.style.display =
+    chat.style.display === "block"
+    ? "none"
+    : "block";
+}
+
+function responder(){
+
+    let texto =
+    document.getElementById("mensaje")
+    .value.toLowerCase();
+
+    let r =
+    document.getElementById("respuesta");
+
+    if(texto.includes("precio")){
+        r.innerHTML =
+        "💜 Muy pronto conocerás nuestros planes de suscripción.";
+    }
+
+    else if(texto.includes("bogota")){
+        r.innerHTML =
+        "📍 Iniciamos operaciones en Bogotá durante el segundo semestre de 2026.";
+    }
+
+    else if(texto.includes("caja")){
+        r.innerHTML =
+        "🎁 Incluye snacks saludables, aromaterapia, agenda emocional, actividades de relajación y talleres virtuales.";
+    }
+
+    else{
+        r.innerHTML =
+        "😊 Gracias por escribirnos. En ConSentir estamos para cuidar tus emociones.";
+    }
+}
+
+</script>
+
+</body>
+</html>
